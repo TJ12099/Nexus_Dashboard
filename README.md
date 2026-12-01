@@ -4,6 +4,16 @@ Web app for Nexus Business Solutions. Staff keep client records, follow-ups, tas
 
 The interface is a React app. The API is a Java Spring Boot service with a local H2 database.
 
+## Portfolio demo (GitHub Pages)
+
+Interactive demo with sample data (no Java server required):
+
+**https://tj12099.github.io/Nexus_Dashboard/**
+
+Sign in with `tanja@nexusbs.co.za` / `nexus2026`. Changes stay in your browser only.
+
+This Pages build is a static frontend with an in-browser mock API, so recruiters can click through the UI without installing anything. For the full local stack (real Java API + database), use Quick start below.
+
 ## What you can do
 
 - Sign in and see the client book, risks, follow-ups, and recent activity.

@@ -3,6 +3,7 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { api } from "../api";
 import { useAuth } from "../context/AuthContext";
 import { Icon } from "../icons";
+import { isMockMode } from "../mock/handlers";
 import { formatWhen } from "../utils";
 import { Avatar } from "./ui";
 
@@ -79,10 +80,15 @@ export default function Shell() {
 
   return (
     <div className="app-bg">
+      {isMockMode() && (
+        <div className="demo-banner" role="status">
+          Portfolio demo — sample data only. Changes stay in this browser.
+        </div>
+      )}
       <div className={`shell${collapsed ? " collapsed" : ""}`}>
         <aside className={`sidebar ${openNav ? "open" : ""}`}>
           <div className="brand">
-            <img src="/Nexus-logo.png" alt="Nexus" title="Nexus" />
+            <img src={`${import.meta.env.BASE_URL}Nexus-logo.png`} alt="Nexus" title="Nexus" />
             <div className="brand-copy">
               <strong>Nexus</strong>
               <span>Business Solutions</span>

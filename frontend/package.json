@@ -5,8 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:demo": "vite --mode demo",
     "build": "vite build",
-    "preview": "vite preview"
+    "build:pages": "vite build --mode demo",
+    "preview": "vite preview",
+    "preview:pages": "vite preview --mode demo"
   },
   "dependencies": {
     "react": "^18.3.1",

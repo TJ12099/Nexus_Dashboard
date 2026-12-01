@@ -28,7 +28,7 @@ export default function Login() {
   return (
     <div className="app-bg login-bg">
       <form className="login-card" onSubmit={submit}>
-        <img src="/Nexus-logo.png" alt="" className="login-mark" />
+        <img src={`${import.meta.env.BASE_URL}Nexus-logo.png`} alt="" className="login-mark" />
         <p className="eyebrow">Nexus Business Solutions</p>
         <h1>Intelligent client management</h1>
         <p className="lede">Client records, follow-ups, and next steps.</p>
@@ -42,7 +42,7 @@ export default function Login() {
         </label>
         <ErrorNote>{error}</ErrorNote>
         <button className="btn btn-glow" type="submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
-        <p className="hint">Demo sign-in is already filled in.</p>
+        <p className="hint">Demo sign-in is already filled in. Password: nexus2026</p>
       </form>
     </div>
   );

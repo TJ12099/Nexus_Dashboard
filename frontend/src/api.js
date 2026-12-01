@@ -1,3 +1,5 @@
+import { isMockMode, mockApi } from "./mock/handlers";
+
 const TOKEN_KEY = "nexus_token";
 
 export function getToken() {
@@ -12,7 +14,29 @@ export function clearToken() {
   localStorage.removeItem(TOKEN_KEY);
 }
 
+function loginPath() {
+  const base = import.meta.env.BASE_URL || "/";
+  return `${base}login`.replace(/\/{2,}/g, "/");
+}
+
 export async function api(path, { method = "GET", body, auth = true } = {}) {
+  if (isMockMode()) {
+    try {
+      if (auth && !getToken() && path !== "/api/auth/login") {
+        const error = new Error("Please sign in again.");
+        error.status = 401;
+        throw error;
+      }
+      return await mockApi(path, { method, body, token: getToken() });
+    } catch (error) {
+      if (error.status === 401 && auth && !window.location.pathname.includes("/login")) {
+        clearToken();
+        window.location.assign(loginPath());
+      }
+      throw error;
+    }
+  }
+
   const headers = { "Content-Type": "application/json" };
   if (auth && getToken()) {
     headers.Authorization = `Bearer ${getToken()}`;
@@ -39,9 +63,9 @@ export async function api(path, { method = "GET", body, auth = true } = {}) {
     }
   }
 
-  if (response.status === 401 && auth && !window.location.pathname.startsWith("/login")) {
+  if (response.status === 401 && auth && !window.location.pathname.includes("/login")) {
     clearToken();
-    window.location.assign("/login");
+    window.location.assign(loginPath());
   }
 
   if (!response.ok) {
